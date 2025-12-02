@@ -1,0 +1,5 @@
+# robots.txt for De stridbara svenskarna prototype
+# This is a mockup/prototype site - should not be indexed
+
+User-agent: *
+Disallow: /

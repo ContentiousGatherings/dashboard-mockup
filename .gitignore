@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+*.log
+
+# Test files
+debug.html
+test-sql.html
+
+# Keep test.db - needed for GitHub Pages
+# test.db should NOT be ignored

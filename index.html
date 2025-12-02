@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De stridbara svenskarna - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://d3js.org/topojson.v3.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- SQL.js - SQLite compiled to WebAssembly for in-browser database queries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+
+<body>
+    <!-- Loading indicator -->
+    <div id="loading-overlay" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.95); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div style="text-align: center;">
+            <div style="border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            <p style="margin-top: 20px; font-size: 18px; color: #333;">Laddar databas...</p>
+            <p style="font-size: 14px; color: #666;">Hämtar historisk data från 1820-1940</p>
+        </div>
+    </div>
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <div class="container">
+        <header>
+            <h1>De stridbara svenskarna</h1>
+            <p>Interaktiv visualisering av arbetarrörelsen i Sverige 1820-1940</p>
+        </header>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="date-filter">Datumintervall:</label>
+                <input type="date" id="start-date">
+                <span>till</span>
+                <input type="date" id="end-date">
+                <button id="apply-filters">Tillämpa filter</button>
+            </div>
+
+            <div class="filter-group">
+                <label for="event-type-filter">Händelsetyp:</label>
+                <select id="event-type-filter">
+                    <option value="">Alla typer</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="map-container">
+                <div id="map"></div>
+                <div id="legend">
+                    <h3>Händelsestorlek</h3>
+                    <div class="legend-item"><span style="background-color: #FF5252;"></span> Stora händelser</div>
+                    <div class="legend-item"><span style="background-color: #FFD54F;"></span> Medelstora händelser</div>
+                    <div class="legend-item"><span style="background-color: #69F0AE;"></span> Små händelser</div>
+                </div>
+            </div>
+
+            <div class="charts">
+                <div class="chart-container">
+                    <h3>Händelser över tid</h3>
+                    <div id="time-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>Fördelning av händelsetyper</h3>
+                    <div id="type-chart"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <h3>Senaste händelser</h3>
+            <table id="events-table">
+                <thead>
+                    <tr>
+                        <th>Datum</th>
+                        <th>Händelsetyp</th>
+                        <th>Plats</th>
+                        <th>Storlek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data kommer att populeras av JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer style="margin-top: 50px; padding: 30px 20px; background-color: #f5f5f5; border-top: 2px solid #ddd; text-align: center;">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 14px; color: #666; margin-bottom: 15px;">
+                    <strong>Prototyp för <a href="https://www.contentiousgatherings.se/" target="_blank" rel="noopener" style="color: #3498db; text-decoration: none;">Contentious Gatherings</a></strong>
+                </p>
+                <p style="font-size: 13px; color: #888; margin-bottom: 15px;">
+                    Denna prototyp innehåller genererad mockdata och representerar inte verkliga historiska händelser.
+                </p>
+                <p style="font-size: 13px; color: #888; margin-bottom: 0;">
+                    Licensierat under
+                    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color: #3498db; text-decoration: none;">
+                        Creative Commons Attribution 4.0 International (CC-BY 4.0)
+                    </a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

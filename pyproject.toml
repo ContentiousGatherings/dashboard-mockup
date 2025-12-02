@@ -1,0 +1,32 @@
+[project]
+name = "dashboard-mockup"
+version = "0.1.0"
+description = "Dashboard mockup using hypothetical data"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "sqlmodel>=0.0.14",
+    "pytest>=7.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "--import-mode=importlib",
+    "-ra",
+    "-q"
+    ]
+testpaths = [
+    "tests",
+]
+pythonpath = "src"
